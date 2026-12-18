@@ -8,6 +8,15 @@ import ContactUs from "./ContactUs";
 import Footer from "./footer/Footer";
 
 const Home = () => {
+  const savedUser = (() => {
+    try {
+      const data = localStorage.getItem("brio_user");
+      return data ? JSON.parse(data) : null;
+    } catch {
+      return null;
+    }
+  })();
+
   const scrollToSpecial = () => {
     const el = document.getElementById("signature-dishes");
     if (el) {
@@ -42,9 +51,12 @@ const Home = () => {
         <Link
           to="/profile"
           aria-label="Open profile"
-          className="material-symbols-outlined absolute top-5 right-50 cursor-pointer hover:text-blue-400 transition ease-in-out duration-300 z-10"
+          className="absolute top-6 right-10 flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 hover:bg-orange-500/90 border border-white/25 backdrop-blur-sm text-white text-sm font-sans font-medium transition ease-in-out duration-300 z-10 cursor-pointer"
         >
-          account_circle
+          <span className="material-symbols-outlined" style={{ fontSize: '22px' }}>
+            account_circle
+          </span>
+          <span>{savedUser?.name || "Profile"}</span>
         </Link>
 
         <h1 className="absolute text-3xl top-3 left-10 cursor-pointer z-10">Brio</h1>

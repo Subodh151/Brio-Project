@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 
 const Profile = () => {
+  const navigate = useNavigate();
   const [mode, setMode] = useState('signin'); // 'signin' | 'signup'
   const [formData, setFormData] = useState({ name: '', email: '', password: '' });
   const [showPassword, setShowPassword] = useState(false);
@@ -74,6 +75,9 @@ const Profile = () => {
           localStorage.setItem('brio_user', JSON.stringify(result.user));
         }
         setFormData({ name: '', email: '', password: '' });
+        setTimeout(() => {
+          navigate('/');
+        }, 800);
       } else {
         setError(result.message || 'Authentication failed. Please try again.');
       }
@@ -291,11 +295,6 @@ const Profile = () => {
           <aside className="lg:col-span-5">
             <article className="w-full rounded-lg bg-[#F6F3EE] border border-[#DFBFB8] p-6 flex flex-col gap-6">
               <div className="flex items-center gap-4">
-                <img
-                  src="https://lh3.googleusercontent.com/aida/ALJJyrAM_JMNdwobXoy_0k3MFY4PVb9nSwSjN4-U6YBouvwI9K0GaHuz2p0Lv28PwZQBID7zOJP0GSbMKi40Afy0OFe3iozFLlynNmIsYd_VX3uf6rRytlN4NVAYduF8oDcjvlUHm8wQoYLPD9EQF3pLY9_n1zhfVLriipxijze5tUttCXjgK7V-VYWsy0mF9ikNzeBnGZ2IT9mdK6WAS2C9ag4PIa2zaRZ8xHjjrEXrYoh7cpHJq6md8w"
-                  alt="Claire Moreau in a sunlit kitchen"
-                  className="w-16 h-16 rounded-full object-cover border border-[#DFBFB8] shrink-0"
-                />
                 <div className="flex flex-col gap-1 min-w-0 flex-1">
                   <span className="text-xl font-semibold text-[#1C1C19] truncate">
                     {currentUser ? currentUser.name : 'Claire Moreau'}
@@ -338,25 +337,20 @@ const Profile = () => {
               <div className="grid grid-cols-2 gap-4 pt-4 border-t border-[#DFBFB8]">
                 <div className="flex flex-col gap-1">
                   <span className="font-['Playfair_Display',serif] text-[22px] font-semibold tabular-nums">
-                    24
+                    0
                   </span>
                   <span className="text-xs text-[#58413C]">Saved recipes</span>
                 </div>
                 <div className="flex flex-col gap-1">
                   <span className="font-['Playfair_Display',serif] text-[22px] font-semibold tabular-nums">
-                    3
+                    0
                   </span>
                   <span className="text-xs text-[#58413C]">Pantry orders</span>
                 </div>
               </div>
 
               {/* Recently Saved */}
-              <div className="rounded bg-white border border-[#DFBFB8] p-2 flex items-center gap-4">
-                <img
-                  src="https://lh3.googleusercontent.com/aida/ALJJyrC9EfGhB4d4A9_FqIwn5oS2IaX_67v35GJBczrpab3ekOmKHzEl4z3hh4W9sPAOneNwCG6rFZQrNOe3pAdiWwKYLEfTky0-6La5Zdu8CLgK8uyPIi3PFfVVe_WawkER2iZwYuDHT5XedSLvWQanpFxQy8GOBNE8pxVYUrdvebLLef-wmqQOZek3JdGJwK-mYAA1ywLR8dJUs0wHzIzZnwL3Xxsmwi_xtqYZIwL7UvSIaqkafZJ0SGH9mENUBOEOAg"
-                  alt="Heirloom tomato tart"
-                  className="w-14 h-14 rounded-sm object-cover shrink-0"
-                />
+              <div className="rounded bg-white border border-[#DFBFB8] p-3 flex items-center gap-4">
                 <div className="flex flex-col gap-1 min-w-0">
                   <span className="text-[11px] font-medium text-[#466649] uppercase tracking-wider">
                     Recently saved
